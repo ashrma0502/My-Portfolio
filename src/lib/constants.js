@@ -24,6 +24,7 @@ export const SKILLS = [
     items: [
       "React",
       "Flask",
+      "Django",
       "FastAPI",
       "Streamlit",
       "Tailwind CSS",
