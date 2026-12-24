@@ -35,7 +35,6 @@ export const ROLES = [
 export const HERO_HIGHLIGHTS = [
   { value: "13", label: "Documented Projects" },
   { value: "2", label: "Microsoft Azure Certs" },
-  { value: "SQL", label: "HackerRank Intermediate" },
   { value: "8.4", label: "CGPA (1st Year)" },
 ];
 
