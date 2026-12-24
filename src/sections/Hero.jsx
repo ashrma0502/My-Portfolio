@@ -158,26 +158,28 @@ export const Hero = ({ onOpenResume }) => {
           </a>
         </motion.div>
 
-        <motion.dl
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.55, duration: 0.6 }}
-          className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-3xl"
-        >
-          {HERO_HIGHLIGHTS.map((item) => (
-            <div
-              key={item.label}
-              className="glass rounded-2xl px-4 py-3.5 text-center"
-            >
-              <dt className="text-[11px] sm:text-xs text-white/65 mt-0.5 order-2">
-                {item.label}
-              </dt>
-              <dd className="text-xl sm:text-2xl font-bold text-white order-1">
-                {item.value}
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
+        {HERO_HIGHLIGHTS.length > 0 && (
+          <motion.dl
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55, duration: 0.6 }}
+            className="flex flex-wrap justify-center gap-3 sm:gap-4 w-full max-w-4xl"
+          >
+            {HERO_HIGHLIGHTS.map((item) => (
+              <div
+                key={item.id || item.label}
+                className="glass rounded-2xl px-5 py-3.5 text-center flex flex-col justify-center min-w-[148px] flex-1 basis-[calc(50%-0.375rem)] sm:flex-initial sm:basis-auto sm:min-w-[172px]"
+              >
+                <dt className="text-[11px] sm:text-xs text-white/65 mt-0.5 order-2">
+                  {item.label}
+                </dt>
+                <dd className="text-xl sm:text-2xl font-bold text-white order-1">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
+        )}
       </div>
 
       <motion.div
