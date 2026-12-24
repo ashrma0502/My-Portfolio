@@ -1,0 +1,318 @@
+{
+  "projects": [
+    {
+      "name": "FraudShield: Real-Time Credit Card Fraud Detection Gateway",
+      "shortName": "FraudShield",
+      "tagline": "Real-time payment screening with rule engine, Random Forest ML, and JWT RBAC.",
+      "description": "Full-stack web application for real-time payment fraud detection — screens each transaction with a rule engine and a Random Forest model, routes flagged payments to analyst review, and tracks live model performance, with JWT role-based access and email alerts.",
+      "repo": "https://github.com/ashrma0502/FraudShield",
+      "links": {
+        "frontend": "https://fraudshield-gateway.vercel.app",
+        "backend": "https://backend-fraudshield.vercel.app"
+      },
+      "techStack": ["Python", "Django", "Django REST Framework", "JWT auth", "PostgreSQL", "scikit-learn", "React", "Vite", "Tailwind CSS", "Vercel"],
+      "type": "college",
+      "order": 1,
+      "featured": true,
+      "archive": false
+    },
+    {
+      "name": "Nexus",
+      "shortName": "Nexus",
+      "tagline": "Multi-domain DuckDB warehouse powering 5 live dashboards from 12 public APIs.",
+      "description": "Multi-domain, real-time data intelligence platform — five dashboards pulling live data from 12 free public APIs into a DuckDB warehouse structured as a Bronze → Silver → Gold pipeline.",
+      "repo": "https://github.com/ashrma0502/Nexus",
+      "links": {
+        "live": "https://project-nexus.streamlit.app"
+      },
+      "techStack": ["Python", "Streamlit", "DuckDB", "Plotly"],
+      "type": "personal",
+      "order": 2,
+      "featured": true,
+      "archive": false
+    },
+    {
+      "name": "Smart Sign Language Translation System",
+      "shortName": "Sign Language Translator",
+      "tagline": "Sensor-fusion translator combining MediaPipe vision with an ESP32 flex-sensor glove.",
+      "description": "Sensor-fusion sign language translator that combines webcam-based hand tracking (MediaPipe) with flex-sensor readings from an ESP32 smart glove, fusing both signals into a single gesture prediction with live confidence and stability scoring.",
+      "repo": "https://github.com/ashrma0502/Smart-Sign-Language-Translation-System",
+      "techStack": ["Python", "FastAPI", "MediaPipe", "OpenCV", "ESP32"],
+      "type": "hackathon",
+      "order": 3,
+      "featured": true,
+      "archive": false
+    },
+    {
+      "name": "World Bank Data Pipeline",
+      "shortName": "World Bank Pipeline",
+      "tagline": "Multithreaded Bronze → Silver → Gold ETL pipeline materialized in MySQL.",
+      "description": "Production-style ETL pipeline that ingests World Bank economic indicators for five countries through a Bronze → Silver → Gold medallion architecture, with multithreaded extraction and layered data-quality gates, materialized in MySQL.",
+      "repo": "https://github.com/ashrma0502/World-Bank-Pipeline",
+      "techStack": ["Python", "MySQL", "pandas", "SQLAlchemy"],
+      "type": "college",
+      "order": 4,
+      "featured": true,
+      "archive": false
+    },
+    {
+      "name": "Insure: Insurance Policy Management System",
+      "shortName": "Insure",
+      "tagline": "Role-based insurance operations platform with guarded claims & audit trail.",
+      "description": "Full-stack insurance operations platform with role-based Admin, Agent, and Policyholder portals, a guarded claim-status workflow, and a full adjudication audit trail.",
+      "repo": "https://github.com/ashrma0502/Insurance_Policy_Management",
+      "techStack": ["Flask", "Python", "MySQL", "Bootstrap"],
+      "type": "college",
+      "order": 5,
+      "featured": false,
+      "archive": false
+    },
+    {
+      "name": "Math Suite",
+      "shortName": "Math Suite",
+      "tagline": "11-domain computational workspace backed by 57 passing unit tests.",
+      "description": "Browser-based computational workspace spanning 11 math domains — arithmetic through financial modeling — with core math logic kept independent of the UI and backed by 57 passing tests.",
+      "repo": "https://github.com/ashrma0502/Math-Suite",
+      "links": {
+        "live": "https://math-suite.streamlit.app"
+      },
+      "techStack": ["Python", "Streamlit", "NumPy", "Matplotlib"],
+      "type": "personal",
+      "order": 6,
+      "featured": false,
+      "archive": false
+    },
+    {
+      "name": "Weather Dashboard",
+      "shortName": "Weather Dashboard",
+      "tagline": "Glassmorphism weather app with hourly/5-day forecasts and saved locations.",
+      "description": "Glassmorphism-styled weather dashboard with hourly and 5-day forecasts, a detailed atmospheric metrics grid, and saved favorite locations synced to local storage.",
+      "repo": "https://github.com/ashrma0502/Weather-App",
+      "links": {
+        "live": "https://weather-focus.vercel.app"
+      },
+      "techStack": ["React", "Vite", "Tailwind CSS", "OpenWeatherMap API"],
+      "type": "college",
+      "order": 7,
+      "featured": false,
+      "archive": false
+    },
+    {
+      "name": "QR Code Generator",
+      "shortName": "QR Code Generator",
+      "tagline": "Decoupled FastAPI + Streamlit QR generator with custom styling and formats.",
+      "description": "Full-stack QR code generator supporting URL, text, email, Wi-Fi, and vCard formats with live preview and custom styling, split across a Streamlit frontend and a FastAPI backend.",
+      "repo": "https://github.com/ashrma0502/Qr-Code-Generator",
+      "links": {
+        "frontend": "https://qr-generator-web.streamlit.app",
+        "backend": "https://backend-qr-code.vercel.app"
+      },
+      "techStack": ["FastAPI", "Streamlit", "Python", "Pydantic"],
+      "type": "college",
+      "order": 8,
+      "featured": false,
+      "archive": false
+    },
+    {
+      "name": "Flight Booking System",
+      "shortName": "Flight Booking System",
+      "tagline": "Normalized MySQL relational schema seeded across 15 airlines.",
+      "description": "Normalized relational database modeling an end-to-end flight booking platform — users, airlines, airports, flights, bookings, payments, and passengers — seeded with sample data across 15 domestic and international airlines.",
+      "repo": "https://github.com/ashrma0502/Flight-Booking-System",
+      "techStack": ["MySQL"],
+      "type": "college",
+      "order": 9,
+      "featured": false,
+      "archive": true
+    },
+    {
+      "name": "ATM Machine Simulator",
+      "shortName": "ATM Simulator",
+      "tagline": "Client-side ATM simulator with PIN flow, receipts, and history.",
+      "description": "Fully interactive browser-based ATM simulator with PIN authentication, deposits, withdrawals, printable receipts, and live transaction history — no backend required.",
+      "repo": "https://github.com/ashrma0502/ATM-Machine",
+      "links": {
+        "live": "https://my-atm-system.vercel.app"
+      },
+      "techStack": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+      "type": "college",
+      "order": 10,
+      "featured": false,
+      "archive": true
+    },
+    {
+      "name": "Seat Allocation Management System",
+      "shortName": "Seat Allocation System",
+      "tagline": "C console utility with binary-file persistence and activity logging.",
+      "description": "Console-based C application for managing exam-hall seat allocation — assigns, releases, and searches seats in real time, with binary-file persistence and a timestamped activity log.",
+      "repo": "https://github.com/ashrma0502/Seat-Allocation-System",
+      "techStack": ["C"],
+      "type": "college",
+      "order": 11,
+      "featured": false,
+      "archive": true
+    },
+    {
+      "name": "Frontend MCQ Test",
+      "shortName": "Frontend MCQ Test",
+      "tagline": "Randomized 15-question frontend quiz drawn from a 50-question bank.",
+      "description": "Browser-based MCQ quiz app testing knowledge of HTML, CSS, JavaScript, Bootstrap, and React — draws 15 random questions from a 50-question bank each attempt, with a scored, color-coded answer review.",
+      "repo": "https://github.com/ashrma0502/Frontend-MCQ-Test",
+      "techStack": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+      "type": "college",
+      "order": 12,
+      "featured": false,
+      "archive": true
+    },
+    {
+      "name": "Myntra Clone",
+      "shortName": "Myntra Clone",
+      "tagline": "Responsive storefront homepage clone with carousels and category grid.",
+      "description": "Pixel-perfect front-end clone of Myntra's e-commerce homepage — responsive navbar, promotional banners, brand and category carousels, and a 30+ item shop-by-category grid.",
+      "repo": "https://github.com/ashrma0502/Myntra-Clone",
+      "links": {
+        "live": "https://myntracl.vercel.app"
+      },
+      "techStack": ["HTML", "CSS", "Bootstrap"],
+      "type": "college",
+      "order": 13,
+      "featured": false,
+      "archive": true
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Azure AI Fundamentals",
+      "issuer": "Microsoft",
+      "category": "Cloud & AI",
+      "date": "Dec 2026",
+      "issuedDate": "2026-12-16",
+      "credentialId": "ssBe-XMpE",
+      "verifyLabel": "verify.certiport.com",
+      "verifyUrl": "https://verify.certiport.com",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/Microsoft/AI%20901.pdf",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/Microsoft",
+      "fileType": "pdf",
+      "featured": true,
+      "skills": ["Azure AI", "Artificial Intelligence"]
+    },
+    {
+      "title": "Azure Fundamentals",
+      "issuer": "Microsoft",
+      "category": "Cloud & AI",
+      "date": "May 2026",
+      "issuedDate": "2026-05-23",
+      "credentialId": "nk5m-uTbU",
+      "verifyLabel": "verify.certiport.com",
+      "verifyUrl": "https://verify.certiport.com",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/Microsoft/AZ%20900.pdf",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/Microsoft",
+      "fileType": "pdf",
+      "featured": true,
+      "skills": ["Microsoft Azure", "Cloud Fundamentals"]
+    },
+    {
+      "title": "SQL (Intermediate)",
+      "issuer": "HackerRank",
+      "category": "Skill Assessments",
+      "date": "Aug 2026",
+      "issuedDate": "2026-08-16",
+      "credentialId": "D8F0A0695E2F",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/HackerRank/SQL(Intermediate).png",
+      "previewUrl": "https://raw.githubusercontent.com/ashrma0502/Certificates/main/HackerRank/SQL(Intermediate).png",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/HackerRank",
+      "fileType": "image",
+      "featured": true,
+      "skills": ["SQL", "Relational Queries"]
+    },
+    {
+      "title": "Artificial Intelligence Internship",
+      "issuer": "Acmegrade",
+      "category": "Internships & Programs",
+      "date": "Dec 2025 – Feb 2026",
+      "issuedDate": "2026-02-09",
+      "credentialId": "AGI25120038",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/Acmegrade/Internship%20Completion.jpg",
+      "previewUrl": "https://raw.githubusercontent.com/ashrma0502/Certificates/main/Acmegrade/Internship%20Completion.jpg",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/Acmegrade",
+      "fileType": "image",
+      "largeAsset": true,
+      "featured": false,
+      "skills": ["Artificial Intelligence"]
+    },
+    {
+      "title": "Digital Maturity Diagnostic Framework",
+      "issuer": "CII / Dx-EDGE",
+      "category": "Internships & Programs",
+      "date": "Mar 2026",
+      "issuedDate": "2026-03-12",
+      "credentialId": "64087-2026-DTFC-GU-64087",
+      "note": "CII initiative supported by NITI Aayog, NITI Frontier Tech Hub & AICTE",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/CII%20Project/Digital%20Maturity%20Diagnostic%20Framework.png",
+      "previewUrl": "https://raw.githubusercontent.com/ashrma0502/Certificates/main/CII%20Project/Digital%20Maturity%20Diagnostic%20Framework.png",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/CII%20Project",
+      "fileType": "image",
+      "largeAsset": true,
+      "featured": false,
+      "skills": ["Digital Transformation"]
+    },
+    {
+      "title": "Python (Basic)",
+      "issuer": "HackerRank",
+      "category": "Skill Assessments",
+      "date": "May 2026",
+      "issuedDate": "2026-05-08",
+      "credentialId": "00B336721D3D",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/HackerRank/Python(Basic).png",
+      "previewUrl": "https://raw.githubusercontent.com/ashrma0502/Certificates/main/HackerRank/Python(Basic).png",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/HackerRank",
+      "fileType": "image",
+      "featured": false,
+      "skills": ["Python"]
+    },
+    {
+      "title": "Artificial Intelligence Training",
+      "issuer": "Acmegrade (w/ Rendezvous, IIT Delhi)",
+      "category": "Internships & Programs",
+      "date": "Dec 2025 – Jan 2026",
+      "issuedDate": "2026-01-09",
+      "credentialId": "AGC25120205",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/Acmegrade/Training%20Certificate.jpg",
+      "previewUrl": "https://raw.githubusercontent.com/ashrma0502/Certificates/main/Acmegrade/Training%20Certificate.jpg",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/Acmegrade",
+      "fileType": "image",
+      "largeAsset": true,
+      "featured": false,
+      "skills": ["Artificial Intelligence"]
+    },
+    {
+      "title": "Introduction to MS Excel",
+      "issuer": "Simplilearn SkillUP",
+      "category": "Course Completions",
+      "date": "Mar 2026",
+      "issuedDate": "2026-03-12",
+      "credentialId": "9950539",
+      "note": "Course completion on Simplilearn SkillUP (not an official Microsoft certification)",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/Simplilearn/Introduction%20to%20MS%20Excel.jpg",
+      "previewUrl": "https://raw.githubusercontent.com/ashrma0502/Certificates/main/Simplilearn/Introduction%20to%20MS%20Excel.jpg",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/Simplilearn",
+      "fileType": "image",
+      "featured": false,
+      "skills": ["MS Excel"]
+    },
+    {
+      "title": "Python for Beginners",
+      "issuer": "Simplilearn SkillUP",
+      "category": "Course Completions",
+      "date": "May 2026",
+      "issuedDate": "2026-05-13",
+      "credentialId": "10220983",
+      "fileUrl": "https://github.com/ashrma0502/Certificates/blob/main/Simplilearn/Python%20for%20Beginners.png",
+      "previewUrl": "https://raw.githubusercontent.com/ashrma0502/Certificates/main/Simplilearn/Python%20for%20Beginners.png",
+      "folder": "https://github.com/ashrma0502/Certificates/tree/main/Simplilearn",
+      "fileType": "image",
+      "featured": false,
+      "skills": ["Python"]
+    }
+  ]
+}

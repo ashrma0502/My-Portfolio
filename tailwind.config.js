@@ -20,16 +20,13 @@ export default {
           cyan: '#06B6D4',
           cyanLight: '#22D3EE',
           pink: '#EC4899',
-          green: '#22C55E'
-        }
+          green: '#22C55E',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
       },
-      animation: {
-        'spin-slow': 'spin 8s linear infinite',
-      }
     },
   },
   plugins: [],
-}
+};

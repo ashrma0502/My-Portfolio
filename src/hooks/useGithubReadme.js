@@ -1,35 +1,49 @@
-import { useState, useEffect } from 'react';
-import { fetchGithubData } from '../lib/github';
+import { useEffect, useState } from 'react';
+import { fetchGithubData, getFallbackData } from '../lib/github';
 
 export const useGithubReadme = () => {
-  const [data, setData] = useState({ projects: [], certificates: [] });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  // Start with the bundled snapshot so the page renders immediately with real content.
+  const [state, setState] = useState(() => ({
+    ...getFallbackData(),
+    syncing: true,
+    error: null,
+  }));
 
   useEffect(() => {
+    const controller = new AbortController();
     let mounted = true;
-    
-    const loadData = async () => {
+
+    const syncRemote = async () => {
       try {
-        const result = await fetchGithubData();
+        const result = await fetchGithubData({ signal: controller.signal });
         if (mounted) {
-          setData(result);
-          setLoading(false);
+          setState({
+            projects: result.projects,
+            certificates: result.certificates,
+            source: result.source,
+            syncing: false,
+            error: null,
+          });
         }
       } catch (err) {
-        if (mounted) {
-          setError(err);
-          setLoading(false);
-        }
+        if (!mounted || err?.name === 'AbortError') return;
+        // Keep the bundled snapshot visible and surface a soft error state.
+        setState((prev) => ({
+          ...prev,
+          source: 'fallback',
+          syncing: false,
+          error: err instanceof Error ? err.message : 'Unable to sync live data',
+        }));
       }
     };
 
-    loadData();
+    syncRemote();
 
     return () => {
       mounted = false;
+      controller.abort();
     };
   }, []);
 
-  return { ...data, loading, error };
+  return state;
 };

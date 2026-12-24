@@ -1,77 +1,134 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, MapPin, Calendar } from 'lucide-react';
-import { EDUCATION } from '../lib/constants';
+import { GraduationCap, Briefcase, MapPin, Calendar, ExternalLink } from 'lucide-react';
+import { EDUCATION, EXPERIENCE } from '../lib/constants';
 
 export const Education = () => {
   return (
-    <section id="education" className="py-24 relative z-10">
-      <div className="container mx-auto px-6">
+    <section id="experience" className="py-24 relative z-10 scroll-mt-20">
+      <div className="container mx-auto px-6 max-w-5xl">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="max-w-4xl mx-auto"
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center text-gradient">
-            My Education
-          </h2>
+          <div className="text-center mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-cyanLight mb-3">
+              Background
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+              Experience &amp; Education
+            </h2>
+          </div>
 
-          <div className="relative border-l border-white/20 pl-8 ml-4 md:ml-0 md:pl-0 md:border-l-0">
-            {/* Desktop timeline line */}
-            <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-white/20 -translate-x-1/2" />
-
-            {EDUCATION.map((edu, index) => {
-              const isEven = index % 2 === 0;
-              return (
-                <div key={index} className={`relative mb-12 md:flex md:justify-between md:items-center w-full ${!isEven ? 'md:flex-row-reverse' : ''}`}>
-                  {/* Timeline dot */}
-                  <div className="absolute -left-10 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background -translate-x-1/2 z-10" />
-                  
-                  <motion.div
-                    initial={{ opacity: 0, x: isEven ? -50 : 50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className={`md:w-5/12 mb-4 md:mb-0 ${isEven ? 'md:pr-12 md:text-right' : 'md:pl-12 md:text-left'}`}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Experience & Programs */}
+            <div>
+              <h3 className="text-lg font-semibold text-white mb-5 flex items-center gap-2.5">
+                <Briefcase size={18} aria-hidden="true" className="text-accent-cyanLight" />
+                Internships &amp; Programs
+              </h3>
+              <div className="space-y-5 border-l border-white/15 pl-6">
+                {EXPERIENCE.map((item) => (
+                  <article
+                    key={`${item.organization}-${item.role}`}
+                    className="relative glass-card p-6 rounded-2xl border border-white/10 hover:border-accent-cyan/40 transition-colors"
                   >
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-accent-cyan text-sm font-medium mb-4">
-                      <Calendar size={16} />
-                      {edu.duration}
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[31px] top-7 w-3 h-3 rounded-full bg-accent-cyan ring-4 ring-background"
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-cyanLight">
+                        <Calendar size={13} aria-hidden="true" />
+                        {item.duration}
+                      </span>
+                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-white/80">
+                        {item.type}
+                      </span>
                     </div>
-                  </motion.div>
 
-                  <motion.div
-                    initial={{ opacity: 0, x: isEven ? 50 : -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className={`md:w-5/12 ${isEven ? 'md:pl-12' : 'md:pr-12'}`}
+                    <h4 className="text-lg font-bold text-white">{item.role}</h4>
+                    <p className="text-sm font-medium text-white/75 mb-3">
+                      {item.organization}
+                    </p>
+                    <p className="text-sm text-white/70 leading-relaxed mb-4">
+                      {item.description}
+                    </p>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+                      {item.credentialId && (
+                        <code className="text-[11px] text-white/65 font-mono">
+                          ID: {item.credentialId}
+                        </code>
+                      )}
+                      {item.credentialUrl && (
+                        <a
+                          href={item.credentialUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-interactive="true"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-accent-cyanLight hover:text-white transition-colors"
+                        >
+                          Certificate
+                          <ExternalLink size={12} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* Education */}
+            <div>
+              <h3 className="text-lg font-semibold text-white mb-5 flex items-center gap-2.5">
+                <GraduationCap size={20} aria-hidden="true" className="text-primary-light" />
+                Education
+              </h3>
+              <div className="space-y-5 border-l border-white/15 pl-6">
+                {EDUCATION.map((edu) => (
+                  <article
+                    key={`${edu.institution}-${edu.degree}`}
+                    className="relative glass-card p-6 rounded-2xl border border-white/10 hover:border-primary/40 transition-colors"
                   >
-                    <div className="glass-card p-6 rounded-2xl group hover:-translate-y-1 transition-transform duration-300">
-                      <h3 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
-                        <GraduationCap className="text-primary" size={24} />
-                        {edu.degree}
-                      </h3>
-                      {edu.specialization && (
-                        <p className="text-white/70 font-medium mb-3">{edu.specialization}</p>
-                      )}
-                      
-                      <div className="flex items-center gap-2 text-white/50 text-sm mb-4">
-                        <MapPin size={14} />
-                        {edu.institution}
-                      </div>
-
-                      {edu.description && (
-                        <p className="text-white/60 text-sm leading-relaxed">
-                          {edu.description}
-                        </p>
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[31px] top-7 w-3 h-3 rounded-full bg-primary ring-4 ring-background"
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary-light">
+                        <Calendar size={13} aria-hidden="true" />
+                        {edu.duration}
+                      </span>
+                      {edu.score && (
+                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accent-green/15 border border-accent-green/30 text-emerald-300">
+                          {edu.score}
+                        </span>
                       )}
                     </div>
-                  </motion.div>
-                </div>
-              );
-            })}
+
+                    <h4 className="text-xl font-bold text-white mb-1">{edu.degree}</h4>
+                    {edu.specialization && (
+                      <p className="text-sm font-medium text-accent-cyanLight mb-2">
+                        {edu.specialization}
+                      </p>
+                    )}
+
+                    <div className="flex items-center gap-1.5 text-sm text-white/70 mb-4">
+                      <MapPin size={14} aria-hidden="true" />
+                      {edu.institution}
+                    </div>
+
+                    {edu.description && (
+                      <p className="text-sm text-white/70 leading-relaxed">
+                        {edu.description}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>

@@ -3,45 +3,122 @@
 @tailwind utilities;
 
 @layer base {
-  html, body {
-    @apply bg-background text-white m-0 p-0 overflow-x-hidden;
-    cursor: none; /* For custom cursor */
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
-  /* Hide scrollbar for Chrome, Safari and Opera */
+  html,
+  body {
+    @apply bg-background text-white font-sans m-0 p-0 overflow-x-hidden antialiased;
+  }
+
+  /* Hide native cursor only when the JS custom cursor is actively enabled on fine pointers */
+  @media (pointer: fine) {
+    html.custom-cursor,
+    html.custom-cursor body,
+    html.custom-cursor a,
+    html.custom-cursor button,
+    html.custom-cursor input,
+    html.custom-cursor textarea,
+    html.custom-cursor select {
+      cursor: none;
+    }
+  }
+
+  /* Slim, accessible dark scrollbar */
   ::-webkit-scrollbar {
-    display: none;
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050816;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.45);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.65);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139, 92, 246, 0.45) #050816;
+  }
+
+  /* Clear keyboard focus ring across interactive controls */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #22D3EE;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 10001;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    background: #8B5CF6;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: top 0.15s ease;
+  }
+
+  .skip-link:focus {
+    top: 16px;
   }
 }
 
 @layer utilities {
   .glass {
-    @apply bg-white/5 backdrop-blur-lg border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+    @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.18)];
   }
+
   .glass-card {
-    @apply bg-background-secondary/80 backdrop-blur-xl border border-white/5 shadow-2xl;
+    @apply bg-background-secondary/85 backdrop-blur-lg border border-white/10 shadow-2xl;
   }
-  
+
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent-cyan to-accent-pink;
   }
 }
 
 /* Lenis smooth scroll */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
+
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,60 +1,88 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
+
+const INTERACTIVE_SELECTOR =
+  'a, button, input, textarea, select, [data-interactive="true"]';
 
 export const Cursor = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [enabled, setEnabled] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
+  const x = useSpring(mouseX, { stiffness: 520, damping: 32, mass: 0.4 });
+  const y = useSpring(mouseY, { stiffness: 520, damping: 32, mass: 0.4 });
 
   useEffect(() => {
-    const updateMousePosition = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const syncEnabled = () => {
+      setEnabled(finePointer.matches && !reducedMotion.matches);
     };
 
-    const handleMouseOver = (e) => {
-      if (e.target.closest('a, button, input, textarea, [data-interactive="true"]')) {
-        setIsHovering(true);
-      } else {
-        setIsHovering(false);
-      }
-    };
-
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
+    syncEnabled();
+    finePointer.addEventListener('change', syncEnabled);
+    reducedMotion.addEventListener('change', syncEnabled);
 
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-      window.removeEventListener('mouseover', handleMouseOver);
+      finePointer.removeEventListener('change', syncEnabled);
+      reducedMotion.removeEventListener('change', syncEnabled);
     };
   }, []);
 
-  // Use a transparent fallback for mobile/touch
-  if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) {
-    return null;
-  }
-
-  const variants = {
-    default: {
-      x: mousePosition.x - 16,
-      y: mousePosition.y - 16,
-      scale: 1,
-      backgroundColor: 'rgba(139, 92, 246, 0.4)', // primary with opacity
-      border: '1px solid rgba(139, 92, 246, 0.8)'
-    },
-    hover: {
-      x: mousePosition.x - 24,
-      y: mousePosition.y - 24,
-      scale: 1.5,
-      backgroundColor: 'rgba(6, 182, 212, 0.1)', // accent cyan with opacity
-      border: '2px solid rgba(6, 182, 212, 0.8)'
+  useEffect(() => {
+    if (!enabled) {
+      document.documentElement.classList.remove('custom-cursor');
+      return;
     }
-  };
+
+    document.documentElement.classList.add('custom-cursor');
+
+    const handleMove = (e) => {
+      // Offset by half of the 32px base ring so center-origin scale stays aligned.
+      mouseX.set(e.clientX - 16);
+      mouseY.set(e.clientY - 16);
+      setIsVisible(true);
+    };
+
+    const handleOver = (e) => {
+      setIsHovering(Boolean(e.target?.closest?.(INTERACTIVE_SELECTOR)));
+    };
+
+    const handleLeave = () => setIsVisible(false);
+
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    window.addEventListener('mouseover', handleOver, { passive: true });
+    document.addEventListener('mouseleave', handleLeave);
+
+    return () => {
+      document.documentElement.classList.remove('custom-cursor');
+      window.removeEventListener('mousemove', handleMove);
+      window.removeEventListener('mouseover', handleOver);
+      document.removeEventListener('mouseleave', handleLeave);
+    };
+  }, [enabled, mouseX, mouseY]);
+
+  if (!enabled) return null;
 
   return (
     <motion.div
-      className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[9999] mix-blend-screen"
-      variants={variants}
-      animate={isHovering ? 'hover' : 'default'}
-      transition={{ type: 'spring', stiffness: 500, damping: 28, mass: 0.5 }}
+      aria-hidden="true"
+      style={{ x, y }}
+      animate={{
+        opacity: isVisible ? 1 : 0,
+        scale: isHovering ? 1.5 : 1,
+        backgroundColor: isHovering
+          ? 'rgba(6, 182, 212, 0.12)'
+          : 'rgba(139, 92, 246, 0.25)',
+        borderColor: isHovering
+          ? 'rgba(34, 211, 238, 0.85)'
+          : 'rgba(139, 92, 246, 0.75)',
+      }}
+      transition={{ duration: 0.18, ease: 'easeOut' }}
+      className="fixed top-0 left-0 w-8 h-8 rounded-full border pointer-events-none z-[9999] mix-blend-screen"
     />
   );
 };
